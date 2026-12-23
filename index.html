@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Mahima</title>
+<meta name="claude:search" content="A pink and white birthday page for Mahima. Open the gift, blow out five candles on a strawberry drip cake, get confetti, then read a letter and tap three wishes. No photos.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#7a2250;--pink:#d6336c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#ffdbe9}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:linear-gradient(#fff,#ffdbe9 45%,#ffc2da);color:var(--ink);font:500 17px/1.7 Quicksand,system-ui,sans-serif;text-align:center}
+section{position:relative;z-index:1;max-width:31rem;margin:0 auto;padding:2.5rem 1.25rem}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.15;color:var(--pink);margin:0 0 .6rem}
+h1{font-size:clamp(3.6rem,17vw,6rem);text-shadow:0 2px 0 #fff,0 8px 24px #d6336c44}h2{font-size:3rem}
+.full{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+[hidden]{display:none!important}
+button{font:700 1.05rem Quicksand,system-ui,sans-serif;background:linear-gradient(#f06595,#c2255c);color:#fff;border:0;border-radius:99px;padding:.9rem 2.2rem;cursor:pointer;box-shadow:0 10px 22px #c2255c55,inset 0 1px 0 #fff8}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.gift{width:150px;height:120px;margin:3.5rem 0 2.5rem;position:relative;border-radius:8px;background:linear-gradient(90deg,transparent 62px,#fff 62px 88px,transparent 88px),linear-gradient(100deg,#f783ac,#d6336c);box-shadow:0 18px 30px #a61e4d44;animation:hop 1.6s ease-in-out infinite}
+.gift::before{content:"";position:absolute;left:-10px;right:-10px;top:-24px;height:32px;border-radius:7px;background:linear-gradient(90deg,transparent 72px,#fff 72px 98px,transparent 98px),linear-gradient(#ff8fb8,#e64980)}
+.gift::after{content:"🎀";position:absolute;left:0;right:0;top:-68px;font-size:48px}
+@keyframes hop{50%{translate:0 -10px}}
+svg{width:100%;max-width:22rem;display:block;margin:0 auto 1.5rem;overflow:visible}
+.flame{animation:f .5s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes f{to{transform:scale(.85,1.12) rotate(6deg)}}
+.smoke{opacity:0;fill:none;stroke:#b79aa8;stroke-width:2.5;stroke-linecap:round}
+.off .flame,.off .glow{display:none}.off .smoke{animation:s 1.8s ease-out}
+@keyframes s{20%{opacity:.8}to{opacity:0;transform:translateY(-28px)}}
+.card{background:#fff;border:1px solid #ffc9dd;border-radius:6px;outline:6px double #ffc9dd;outline-offset:-16px;padding:2.8rem 2rem;box-shadow:0 20px 40px #a61e4d2e}
+details{background:#ffffffd9;border-radius:18px;margin-bottom:.9rem;box-shadow:0 8px 20px #c2255c22}
+summary{cursor:pointer;list-style:none;padding:1.1rem;font-weight:700;color:var(--pink)}
+details p{margin:0;padding:0 1.3rem 1.2rem}
+i{position:fixed;pointer-events:none;font-style:normal}
+.heart{bottom:-40px;color:#f783ac;opacity:.55;animation:up 9s linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+.bit{top:-14px;width:9px;height:14px;border-radius:50% 0;z-index:2;animation:d 3s linear forwards}
+@keyframes d{to{transform:translateY(105vh) rotate(600deg)}}
+@media(prefers-reduced-motion:reduce){.gift,.flame{animation:none}i{display:none}}
+</style>
+</head>
+<body>
+<section id="open" class="full">
+<h1>Happy Birthday<br>Mahima</h1>
+<div class="gift" aria-hidden="true"></div>
+<button id="start">Open your gift</button>
+</section>
+<main id="main" hidden>
+<section>
+<h2>Make a wish</h2>
+<svg id="cake" viewBox="0 0 320 320" role="img" aria-label="Two-tier pink strawberry cake with five candles"></svg>
+<button id="blow">Blow out the candles</button>
+<p id="done" role="status"></p>
+</section>
+<div id="rest" hidden>
+<section><div class="card">
+<h2>Dear Mahima,</h2>
+<p>Happy birthday! Today is all about you, and I hope it feels that way from the first wish to the last slice of cake.</p>
+<p>Thank you for being the kind of friend who makes ordinary days better. I’m really glad to know you. Keep smiling, keep being yourself, and may this year be good to you.</p>
+</div></section>
+<section>
+<h2>Tap your wishes</h2>
+<details><summary>💗 A wish for joy</summary><p>May you have many reasons to laugh, especially the kind where you can’t stop.</p></details>
+<details><summary>🌸 A wish for courage</summary><p>May you go after what you want and surprise yourself with how far you get.</p></details>
+<details><summary>✨ A wish for peace</summary><p>May you have calm days, kind people around you and time for the things you love.</p></details>
+<h2>Happy Birthday, Mahima</h2>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,a)=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}/>`;
+const arc=(cx,cy,rx,ry,x)=>cy+ry*Math.sqrt(Math.max(0,1-((x-cx)/rx)**2));
+function tier(cx,y,rx,ry,h){
+let o=`<path d="M${cx-rx} ${y}v${h}a${rx} ${ry} 0 0 0 ${2*rx} 0v-${h}z" fill="url(#side)"/>`+el('ellipse',{cx,cy:y,rx,ry,fill:'url(#top)'});
+for(let x=cx-rx+7,n=0;x<=cx+rx-7;x+=15,n++){const t=arc(cx,y,rx,ry,x)-2;o+=el('line',{x1:x,x2:x,y1:t,y2:t+[10,28,16,22][n%4],stroke:'#fff','stroke-width':12,'stroke-linecap':'round'})}
+for(let x=cx-rx+6;x<=cx+rx-6;x+=12)o+=el('circle',{cx:x,cy:arc(cx,y+h,rx,ry,x)-2,r:5.5,fill:'url(#pearl)'});
+return o}
+let s='<defs><linearGradient id="side"><stop stop-color="#d6568a"/><stop offset=".35" stop-color="#ffb3cf"/><stop offset=".6" stop-color="#ff9dbf"/><stop offset="1" stop-color="#b93a70"/></linearGradient><radialGradient id="top"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffe4ee"/></radialGradient><radialGradient id="pearl" cx=".35" cy=".3"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8bfd0"/></radialGradient><radialGradient id="glow"><stop stop-color="#ffc24d" stop-opacity=".8"/><stop offset="1" stop-color="#ffc24d" stop-opacity="0"/></radialGradient></defs>';
+s+=el('ellipse',{cx:160,cy:292,rx:152,ry:26,fill:'#a61e4d',opacity:.15})+el('ellipse',{cx:160,cy:282,rx:148,ry:30,fill:'url(#pearl)'})+tier(160,200,122,27,74);
+for(let n=0;n<45;n++){const x=52+Math.random()*216;s+=el('rect',{x,y:arc(160,200,122,27,x)+32+Math.random()*30,width:7,height:2.5,rx:1,fill:n%2?'#fff':'#c2255c',transform:`rotate(${Math.random()*180} ${x} 260)`})}
+s+=tier(160,132,80,19,70);
+const berry=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 14C-15 5-14-9 0-8C14-9 15 5 0 14Z" fill="#d6204e"/><path d="M-8-8L0-3L8-8L0-12Z" fill="#4c9a52"/><circle cx="-4" cy="0" r="1" fill="#ffe08a"/><circle cx="4" cy="3" r="1" fill="#ffe08a"/><ellipse cx="-5" cy="-4" rx="2.5" ry="1.5" fill="#fff" opacity=".6"/></g>`;
+[[92,128],[130,142],[190,142],[228,128]].forEach(p=>s+=berry(...p));
+[[108,128],[134,117],[160,134],[186,117],[212,128]].forEach(([x,y])=>{
+s+=`<g class="candle"><rect x="${x-4}" y="${y-42}" width="8" height="42" rx="2" fill="#fff" stroke="#e64980"/><path d="M${x-4} ${y-32}l8-7M${x-4} ${y-18}l8-7M${x-4} ${y-4}l8-7" stroke="#e64980" stroke-width="3"/><circle class="glow" cx="${x}" cy="${y-54}" r="22" fill="url(#glow)"/><path class="flame" d="M${x} ${y-66}C${x+10} ${y-54} ${x+7} ${y-43} ${x} ${y-43}S${x-10} ${y-54} ${x} ${y-66}Z" fill="#ff922b"/><ellipse class="flame" cx="${x}" cy="${y-49}" rx="2.8" ry="5" fill="#fff3bf"/><path class="smoke" d="M${x} ${y-46}q-8-9 0-18t0-18"/></g>`});
+$('cake').innerHTML=s;
+function add(cls,css,txt=''){const p=document.createElement('i');p.className=cls;p.style.cssText=css;p.textContent=txt;document.body.append(p);return p}
+for(let n=0;n<14;n++)add('heart',`left:${Math.random()*95}%;font-size:${14+Math.random()*22}px;animation-delay:${-Math.random()*9}s`,'♥');
+$('start').onclick=()=>{$('open').hidden=true;$('main').hidden=false;scrollTo(0,0)};
+$('blow').onclick=()=>{
+$('blow').hidden=true;
+const c=[...document.querySelectorAll('.candle')];
+c.forEach((g,n)=>setTimeout(()=>g.classList.add('off'),n*350));
+setTimeout(()=>{
+$('rest').hidden=false;$('done').textContent='May your wish come true. Scroll down, there’s more.';
+for(let n=0;n<100;n++){const p=add('bit',`left:${Math.random()*98}%;background:${['#d6336c','#ff8fb8','#fff','#f783ac'][n%4]};animation-delay:${Math.random()}s`);setTimeout(()=>p.remove(),4200)}
+},c.length*350+300)};
+</script>
+</body>
+</html>
